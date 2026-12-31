@@ -29,4 +29,14 @@ class Liquid::Filters::I18nTest < ActiveSupport::TestCase
     assert_equal "21.03.2015", @filters.translate_date(Time.parse("2015-03-21").to_date)
     assert_equal "21. März 2015", @filters.translate_date(Time.parse("2015-03-21").to_date, "%d. %B %Y")
   end
+
+  test "#translate_date_range abbreviates the first date only within the same month and year" do
+    first = Date.new(2015, 10, 30)
+    assert_equal "30.-31. Oktober 2015",
+      @filters.translate_date_range(first, Date.new(2015, 10, 31), "%d.", "%d. %B %Y")
+    assert_equal "30. Oktober 2015 – 01. November 2015",
+      @filters.translate_date_range(first, Date.new(2015, 11, 1), "%d.", "%d. %B %Y")
+    assert_equal "30. Oktober 2015 – 01. Oktober 2016",
+      @filters.translate_date_range(first, Date.new(2016, 10, 1), "%d.", "%d. %B %Y")
+  end
 end

@@ -7,6 +7,13 @@ module Liquid
         ::I18n.l(date, **options)
       end
 
+      def translate_date_range(first_date, last_date, day_format, full_format)
+        same_month = first_date.year == last_date.year && first_date.month == last_date.month
+        first = translate_date(first_date, same_month ? day_format : full_format)
+        last = translate_date(last_date, full_format)
+        same_month ? "#{first}-#{last}" : "#{first} – #{last}"
+      end
+
       def translate(input, force_locale = nil)
         options = {}
 
